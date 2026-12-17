@@ -1,0 +1,126 @@
+name: Create PK3 Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Build split PK3s
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Keep the staging directory outside the repository. This avoids
+          # creating a "current" folder in the PK3 and avoids deleting a
+          # real repository folder that happens to have that name.
+          STAGING_DIR="$(mktemp -d)"
+          trap 'rm -rf "$STAGING_DIR"' EXIT
+
+          rm -rf build
+          mkdir -p build
+
+          # Leave headroom below GitHub's 2 GiB release-asset limit.
+          MAX_SIZE=$((1800 * 1024 * 1024))
+
+          part=1
+          current_size=0
+
+          create_part() {
+            local output
+            output="$GITHUB_WORKSPACE/build/z_zz_SchizoPack_$(printf '%02d' "$part").pk3"
+
+            echo "Creating part $(printf '%02d' "$part")..."
+            (
+              cd "$STAGING_DIR"
+              zip -0 -r "$output" .
+            )
+
+            # Empty the staging directory without touching repository files.
+            find "$STAGING_DIR" -mindepth 1 -delete
+          }
+
+          while IFS= read -r -d '' file; do
+            relative="${file#./}"
+            size=$(stat -c%s "$file")
+
+            if [ "$size" -gt "$MAX_SIZE" ]; then
+              echo "ERROR: $relative is larger than the maximum PK3 part size."
+              exit 1
+            fi
+
+            if [ "$((current_size + size))" -gt "$MAX_SIZE" ] && [ "$current_size" -gt 0 ]; then
+              create_part
+              part=$((part + 1))
+              current_size=0
+            fi
+
+            mkdir -p "$STAGING_DIR/$(dirname "$relative")"
+            cp "$file" "$STAGING_DIR/$relative"
+            current_size=$((current_size + size))
+          done < <(
+            find . \
+              -type f \
+              ! -path './.git/*' \
+              ! -path './.github/*' \
+              ! -path './build/*' \
+              -print0 | sort -z
+          )
+
+          if [ "$current_size" -gt 0 ]; then
+            create_part
+          fi
+
+          if ! compgen -G 'build/*.pk3' > /dev/null; then
+            echo "ERROR: No PK3 files were created."
+            exit 1
+          fi
+
+          echo ""
+          echo "Created PK3 files:"
+          ls -lh build/
+
+      - name: Verify PK3 sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAX_SIZE=2147483647
+
+          shopt -s nullglob
+          files=(build/*.pk3)
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "ERROR: No PK3 files found."
+            exit 1
+          fi
+
+          for file in "${files[@]}"; do
+            size=$(stat -c%s "$file")
+            echo "$file: $size bytes"
+
+            if [ "$size" -ge "$MAX_SIZE" ]; then
+              echo "ERROR: $file is too large for GitHub Releases."
+              exit 1
+            fi
+          done
+
+      - name: Upload Release
+        uses: ncipollo/release-action@v1.21.0
+        with:
+          artifacts: 'build/*.pk3'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          allowUpdates: true
+          replacesArtifacts: true
