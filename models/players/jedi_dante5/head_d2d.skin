@@ -1,0 +1,17 @@
+head_faust,*off
+head_faustwhip,*off
+head_faust2,models/players/dante_dmc5/faust_rgb.jpg
+head_gogup,*off
+head_gogupbald,*off
+head_gog,*off
+torso_gogdn,*off
+
+dantehead,models/players/dante_dmc5/face.jpg
+head_hair4,models/players/dante_dmc4/hair_rgb.tga
+head_hair4b,*off
+head_hair4hat,*off
+head_brows,*off
+head_eyes,models/players/dante_dmc5/eye.jpg
+head_teeth,models/players/dante_dmc5/teeth.jpg
+
+head_cap_torso_off,models/players/stormtrooper/caps.tga

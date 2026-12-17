@@ -1,0 +1,85 @@
+//colorshadername	{action block}
+
+*white
+{
+	setcvar			ui_char_color_red 255
+	setcvar			ui_char_color_green 255
+	setcvar			ui_char_color_blue 255
+}
+
+gfx/menus/players/common2/tintchoice_black1
+{
+	setcvar			ui_char_color_red 40
+	setcvar			ui_char_color_green 41
+	setcvar			ui_char_color_blue 42
+}
+
+gfx/menus/players/jedi_hm/tintchoice_hm_bluegreen1
+{
+	setcvar			ui_char_color_red 84
+	setcvar			ui_char_color_green 89
+	setcvar			ui_char_color_blue 87
+}
+
+gfx/menus/players/jedi_hm/tintchoice_hm_blue1
+{
+	setcvar			ui_char_color_red 56
+	setcvar			ui_char_color_green 69
+	setcvar			ui_char_color_blue 136
+}
+
+gfx/menus/players/jedi_zf/tintchoice_zabrak_red1
+{
+	setcvar			ui_char_color_red 156
+	setcvar			ui_char_color_green 57
+	setcvar			ui_char_color_blue 61
+}
+
+gfx/menus/players/jedi_rm/tintchoice_rm_green2
+{
+	setcvar			ui_char_color_red 93
+	setcvar			ui_char_color_green 129.5
+	setcvar			ui_char_color_blue 66
+}
+
+gfx/menus/players/jedi_zf/tintchoice_zabrak_pink1
+{
+	setcvar			ui_char_color_red 235
+	setcvar			ui_char_color_green 162
+	setcvar			ui_char_color_blue 211
+}
+
+gfx/menus/players/jedi_kdm/tintchoice_kdm_violet1
+{
+	setcvar			ui_char_color_red 86
+	setcvar			ui_char_color_green 53
+	setcvar			ui_char_color_blue 105
+}
+
+gfx/menus/players/jedi_kdm/tintchoice_kdm_gold1
+{
+	setcvar			ui_char_color_red 254
+	setcvar			ui_char_color_green 198
+	setcvar			ui_char_color_blue 88
+}
+
+gfx/menus/players/jedi_zf/tintchoice_zabrak_blue3
+{
+	setcvar			ui_char_color_red 147
+	setcvar			ui_char_color_green 219
+	setcvar			ui_char_color_blue 245
+}
+
+gfx/menus/players/jedi_zf/tintchoice_zabrak_orange1
+{
+	setcvar			ui_char_color_red 225
+	setcvar			ui_char_color_green 119.5
+	setcvar			ui_char_color_blue 76
+}
+
+gfx/menus/players/jedi_kdm/tintchoice_kdm_brown1
+{
+	setcvar			ui_char_color_red 83.7
+	setcvar			ui_char_color_green 55.7
+	setcvar			ui_char_color_blue 49
+}
